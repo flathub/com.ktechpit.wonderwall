@@ -1,6 +1,4 @@
 app-id: com.ktechpit.wonderwall
-base: io.qt.qtwebengine.BaseApp
-base-version: '6.11'
 runtime: org.kde.Platform
 runtime-version: '6.11'
 sdk: org.kde.Sdk
@@ -11,56 +9,22 @@ finish-args:
   - --socket=fallback-x11
   - --socket=wayland
   - --device=dri
-  - --env=INSTALL_TYPE=flatpak
+  - --talk-name=org.kde.StatusNotifierWatcher
 
-cleanup:
-  - /include
-  - /lib/cmake
-  - /share/man
-  - /share/doc
-
-cleanup-commands:
-  - /app/cleanup-BaseApp.sh
-  
 modules:
   - shared-modules/squashfs-tools/squashfs-tools.json
 
   - name: wonderwall
     buildsystem: simple
     build-commands:
-        - unsquashfs -no-progress *.snap
-        - install -Dm755 squashfs-root/usr/bin/wonderwall ${FLATPAK_DEST}/bin/wonderwall
-        - cp -r squashfs-root/usr/share/icons ${FLATPAK_DEST}/share/
-        - install -Dm644 squashfs-root/usr/share/applications/com.ktechpit.wonderwall.desktop ${FLATPAK_DEST}/share/applications/com.ktechpit.wonderwall.desktop
-        - desktop-file-edit --set-icon=${FLATPAK_ID} ${FLATPAK_DEST}/share/applications/com.ktechpit.wonderwall.desktop
-        - install -Dm644 squashfs-root/usr/share/metainfo/com.ktechpit.wonderwall.metainfo.xml ${FLATPAK_DEST}/share/metainfo/com.ktechpit.wonderwall.metainfo.xml
+      - unsquashfs -no-progress *.snap
+      - install -Dm755 squashfs-root/usr/bin/wonderwall ${FLATPAK_DEST}/bin/wonderwall
+      - mkdir -p ${FLATPAK_DEST}/share
+      - cp -r squashfs-root/usr/share/icons ${FLATPAK_DEST}/share/
+      - install -Dm644 squashfs-root/usr/share/applications/com.ktechpit.wonderwall.desktop ${FLATPAK_DEST}/share/applications/com.ktechpit.wonderwall.desktop
+      - desktop-file-edit --set-icon=${FLATPAK_ID} ${FLATPAK_DEST}/share/applications/com.ktechpit.wonderwall.desktop
+      - install -Dm644 squashfs-root/usr/share/metainfo/com.ktechpit.wonderwall.metainfo.xml ${FLATPAK_DEST}/share/metainfo/com.ktechpit.wonderwall.metainfo.xml
     sources:
-        # =========================
-        # x86_64 (amd64) – stable
-        # =========================
-        - type: file
-          # Get stable amd64 snap URL:
-          # curl -H 'Snap-Device-Series: 16' https://api.snapcraft.io/v2/snaps/info/wonderwall | jq -r '.["channel-map"][] | select(.channel.architecture=="amd64" and   .channel.risk=="stable" and .channel.track=="latest") | .download.url'
-          url: https://api.snapcraft.io/api/v1/snaps/download/dTUYjQSnIgQUyVp54XoO5SwD1xkn4hzA_54.snap
-
-          # Get sha256:
-          # curl -Ls https://api.snapcraft.io/api/v1/snaps/download/dTUYjQSnIgQUyVp54XoO5SwD1xkn4hzA_54.snap | sha256sum
-          sha256: cd54dc014a767f831ef4671bbcb76eaedb2edcb76191e1ebc01db5137de7c065
-
-          only-arches:
-            - x86_64
-
-        # =========================
-        # arm64 (aarch64) – stable
-        # =========================
-        - type: file
-          # Get stable arm64 snap URL:
-          # curl -H 'Snap-Device-Series: 16' https://api.snapcraft.io/v2/snaps/info/wonderwall | jq -r '.["channel-map"][] | select(.channel.architecture=="arm64" and  .channel.risk=="stable" and .channel.track=="latest") | .download.url'
-          url: https://api.snapcraft.io/api/v1/snaps/download/dTUYjQSnIgQUyVp54XoO5SwD1xkn4hzA_52.snap
-
-          # Get sha256:
-          # curl -Ls https://api.snapcraft.io/api/v1/snaps/download/dTUYjQSnIgQUyVp54XoO5SwD1xkn4hzA_52.snap | sha256sum
-          sha256: bd39070268d73a61b8cd7b517f4382bb88d2d1ed31ca4f5b01b4fccb945f8dfa
-
-          only-arches:
-            - aarch64
+      - type: file
+        url: https://api.snapcraft.io/api/v1/snaps/download/dTUYjQSnIgQUyVp54XoO5SwD1xkn4hzA_57.snap
+        sha256: '5ee760cffea62a22f454f7f6b0beb21712a2024dee95cf2a548d92bb05c47c0b'
